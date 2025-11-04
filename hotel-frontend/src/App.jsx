@@ -1,35 +1,26 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import Reservations from "./pages/Reservations";
+import RoomTypes from "./pages/RoomTypes";
+import CreateReservation from "./pages/CreateReservation";
+import EditReservation from "./pages/EditReservation";
+import CreateRoomType from "./pages/CreateRoomType";
+import EditRoomType from "./pages/EditRoomType";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App=()=> {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Router>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/reservations" element={<Reservations />} />
+        <Route path="/reservations/create" element={<CreateReservation />} />
+        <Route path="/reservations/edit/:id" element={<EditReservation />} />
+        <Route path="/room-types" element={<RoomTypes />} />
+        <Route path="/room-types/create" element={<CreateRoomType />} />
+        <Route path="/room-types/edit/:id" element={<EditRoomType />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
