@@ -1,14 +1,17 @@
 import { useState } from "react";
+import axios from "../api/axios";
+
 
 const isValidEmail = (email) => /^\S+@\S+\.\S+$/.test(email);
-const isValidPassword = (password) => password.length >= 6;
+
+// const LOGIN_URL ='/auth';
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(""); 
 
-  const submitHandler = (e) => {
+  const submitHandler = async (e) => {
     e.preventDefault();
     setError(""); 
 
@@ -20,19 +23,19 @@ const Login = () => {
 
   return (
     <div>
-      <h2>Login</h2>
+     
       <form onSubmit={submitHandler}>
         {error && <p>{error}</p>} 
-
-        <label>Email:</label>
+ <h2>Login</h2>
+        <label htmlFor="email">Email:</label>
         <input
-          type="email"
+          type="email" 
           name="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <label>Password:</label>
+        <label htmlFor="password">Password:</label>
         <input
           type="password"
           name="password"
