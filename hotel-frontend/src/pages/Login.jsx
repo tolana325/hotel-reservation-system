@@ -1,44 +1,37 @@
 import { useState } from "react";
-import axios from "../api/axios";
 
-
-const isValidEmail = (email) => /^\S+@\S+\.\S+$/.test(email);
-
-// const LOGIN_URL ='/auth';
-
-const Login = () => {
+const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(""); 
+  const [error, setError] = useState("");
 
-  const submitHandler = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setError(""); 
 
-    if (!isValidEmail(email) || !isValidPassword(password)) {
+    if (email === "manager@example.com" && password === "1234") {
+      onLogin("manager");
+    } else if (email === "employee@example.com" && password === "1234") {
+      onLogin("employee");
+    } else {
       setError("Invalid email or password");
-      return;
     }
   };
 
   return (
     <div>
-     
-      <form onSubmit={submitHandler}>
-        {error && <p>{error}</p>} 
- <h2>Login</h2>
-        <label htmlFor="email">Email:</label>
+      <h2>Login</h2>
+      {error && <p>{error}</p>}
+      <form onSubmit={handleSubmit}>
+        <label>Email:</label>
         <input
-          type="email" 
-          name="email"
+          type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <label htmlFor="password">Password:</label>
+        <label>Password:</label>
         <input
           type="password"
-          name="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />

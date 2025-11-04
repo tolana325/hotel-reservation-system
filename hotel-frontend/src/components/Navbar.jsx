@@ -1,33 +1,25 @@
 import { NavLink, Link } from "react-router-dom";
 
-const NavBar = ({ loggedIn, login, logout }) => {
+const NavBar = ({ loggedIn, role, logout }) => {
   return (
     <nav>
-      <h2>Hotel Bookings</h2>
+      <h1>Hotel Bookings</h1>
 
-      {loggedIn ? (
+      {loggedIn && (
         <>
-          <NavLink to="/reservations">
-            Reservations
-          </NavLink>
+          <NavLink to="/reservations">Reservations</NavLink>
 
-          <NavLink to="/room-types">
-            Room Types
-          </NavLink>
+          {role === "manager" && (
+            <NavLink to="/room-types">Room Types</NavLink>
+          )}
 
-          <Link to="/login" onClick={logout}>
+          <Link to="/" onClick={logout}>
             Logout
           </Link>
         </>
-      ) : (
-        <Link to="/login" onClick={login}>
-          Login
-        </Link>
       )}
     </nav>
   );
 };
 
 export default NavBar;
-
-

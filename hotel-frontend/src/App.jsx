@@ -1,28 +1,45 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import NavBar from "./components/Navbar";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
+import NavBar from "./components/NavBar";
 import Login from "./pages/Login";
 import Reservations from "./pages/Reservations";
 import RoomTypes from "./pages/RoomTypes";
 
-
 const App = () => {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [role, setRole] = useState(null);
+
+  useEffect(() => {
+    const storedRole = sessionStorage.getItem("userRole");
+    if (storedRole) {
+      setRole(storedRole);
+      setLoggedIn(true);
+    }
+  }, []);
+
+  const handleLogin = (userRole) => {
+    sessionStorage.setItem("userRole", userRole);
+    setRole(userRole);
+    setLoggedIn(true);
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem("userRole");
+    setRole(null);
+    setLoggedIn(false);
+  };
 
   return (
-    <BrowserRouter>
-      <NavBar
-        loggedIn={loggedIn}
-        login={() => setLoggedIn(true)}
-        logout={() => setLoggedIn(false)}
-      />
-
+    <Router>
+      <NavBar loggedIn={loggedIn} role={role} logout={handleLogout} />
       <Routes>
-        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Login onLogin={handleLogin} />} />
+<Route path="/login" element={<Login onLogin={handleLogin} />} />
+
         <Route path="/reservations" element={<Reservations />} />
         <Route path="/room-types" element={<RoomTypes />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 };
 
