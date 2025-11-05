@@ -1,73 +1,84 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "../api/axios";
 
 const CreateReservation = () => {
-  const [numberNights, setNumberNights] = useState(0);
-  const [roomRate, setRoomRate] = useState(0);
-  const [totalCost, setTotalCost] = useState(0);
-  const [selectedType, setSelectedType] = useState("");
-  const [roomTypes, setRoomTypes] = useState([
-    { id: 1, name: "King" },
-    { id: 2, name: "Queen" },
-    { id: 3, name: "Suite" }, //change this letter to use from db"
-  ]);
-
-  const handleNumberNightsChange = (e) => {
-    setNumberNights(Number(e.target.value));
-  };
-
-  const handleRoomRateChange = (e) => {
-    setRoomRate(Number(e.target.value));
-  };
-
-  const handleTypeChange = (e) => {
-    setSelectedType(e.target.value);
-  };
+const [reservation, setReservation] = useState({
+    guestEmail: "",
+    checkInDate: "",
+    numberOfNights: 0,
+    roomType: ""
+  });
+  const [roomTypes, setRoomTypes] = useState([]);
+ const navigate = useNavigate();
 
   useEffect(() => {
-    setTotalCost(numberNights * roomRate);
-  }, [numberNights, roomRate]);
+    axios.get("/room-types").then((response) => {
+      setRoomTypes(response.data);
+    });
+  }, []);
 
+   const handleChange = (e) => {
+    const { name, value } = e.target;
+   setReservation((prev) => ({ ...prev, [name]: value }));
+  };
+  
+  // Шаг 5: отправка данных (создание новой резервации)
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Reservation created!");
+
+    axios.post("/reservations", reservation).then(() => {
+      navigate("/reservations");
+    });
   };
 
   return (
     <div>
       <h1>Create Reservation</h1>
       <form onSubmit={handleSubmit}>
-        <label>Guest Email:</label>
-        <input type="email" required />
-
-        <label>Room Type:</label>
-        <select id="roomType" value={selectedType} onChange={handleTypeChange}>
-          <option value="">-- Select Room Type --</option>
-          {roomTypes.map((type) => (
-            <option key={type.id} value={type.name}>
-              {type.name}
-            </option>
-          ))}
-        </select>
-
-        <label>Room Rate:</label>
+         <label>Email:</label>
         <input
-          type="number"
-          value={roomRate}
-          onChange={handleRoomRateChange}
-          placeholder="Enter rate per night"
+          type="email"
+          name="guestEmail"
+          value={reservation.guestEmail}
+          onChange={handleChange}
+          required
         />
 
         <label>Check-In Date:</label>
-        <input type="date" />
+        <input
+          type="text"
+          name="checkInDate"
+          value={reservation.checkInDate}
+          onChange={handleChange}
+          required
+        />
 
         <label>Number of Nights:</label>
         <input
           type="number"
-          value={numberNights}
-          onChange={handleNumberNightsChange}
+          name="numberOfNights"
+          value={reservation.numberOfNights}
+          onChange={handleChange}
+          required
         />
 
-        <h3>Total Cost: ${totalCost.toFixed(2)}</h3>
+        <label>Room Type:</label>
+        <select
+          name="roomType"
+          value={reservation.roomType}
+          onChange={handleChange}
+          required
+        >
+          <option value="">-- Select Room Type --</option>
+          {roomTypes
+            .filter((type) => type.active === true)
+            .map((type) => (
+              <option key={type.id} value={type.name}>
+                {type.name}
+              </option>
+            ))}
+        </select>
 
         <button type="submit">Create</button>
       </form>
