@@ -34,7 +34,7 @@ const App = () => {
       <NavBar loggedIn={loggedIn} role={role} logout={handleLogout} />
 
       <Routes>
-        <Route path="/" element={<Login onLogin={handleLogin} />} />
+        <Route path="/" element={loggedIn ? <Reservations /> : <Login onLogin={handleLogin} />} />
 
         <Route path="/reservations" element={<Reservations />} />
         <Route path="/room-types" element={<RoomTypes />} />
