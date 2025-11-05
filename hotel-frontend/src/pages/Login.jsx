@@ -8,9 +8,11 @@ const Login = ({ onLogin }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (email === "manager@example.com" && password === "1234") {
+    if (email === "manager@hotelapi.com" 
+      && 
+      password === "password") {
       onLogin("manager");
-    } else if (email === "employee@example.com" && password === "1234") {
+    } else if (email === "employee@hotelapi.com" && password === "password") {
       onLogin("employee");
     } else {
       setError("Invalid email or password");
@@ -25,8 +27,8 @@ const Login = ({ onLogin }) => {
         <label>Email:</label>
         <input
           type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          value={email} //connect the input to the state
+          onChange={(e) => setEmail(e.target.value)} //update the state
         />
 
         <label>Password:</label>
