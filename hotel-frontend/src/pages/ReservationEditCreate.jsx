@@ -1,42 +1,57 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "../api/axios";
 
-const CreateReservation = () => {
-const [reservation, setReservation] = useState({
+const ReservationForm = () => {
+  const { id } = useParams(); 
+  const navigate = useNavigate();
+
+  const [reservation, setReservation] = useState({
     guestEmail: "",
     checkInDate: "",
     numberOfNights: 0,
-    roomType: ""
+    roomType: "",
   });
+
   const [roomTypes, setRoomTypes] = useState([]);
- const navigate = useNavigate();
 
   useEffect(() => {
     axios.get("/room-types").then((response) => {
       setRoomTypes(response.data);
     });
-  }, []);
 
-   const handleChange = (e) => {
+    if (id) {
+      axios.get(`/reservations/${id}`).then((response) => {
+        setReservation(response.data);
+      });
+    }
+  }, [id]);
+
+  const handleChange = (e) => {
     const { name, value } = e.target;
-   setReservation((prev) => ({ ...prev, [name]: value }));
+    setReservation((prev) => ({ ...prev, [name]: value }));
   };
-  
-  // Шаг 5: отправка данных (создание новой резервации)
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    axios.post("/reservations", reservation).then(() => {
-      navigate("/reservations");
-    });
+    if (id) {
+      axios.put(`/reservations/${id}`, reservation).then(() => {
+        navigate("/reservations");
+      });
+    } else {
+      axios.post("/reservations", reservation).then(() => {
+        navigate("/reservations");
+      });
+    }
   };
 
   return (
     <div>
-      <h1>Create Reservation</h1>
+      <h2>{id ? "Edit Reservation" : "Create Reservation"}</h2>
+
       <form onSubmit={handleSubmit}>
-         <label>Email:</label>
+        <label>Email:</label>
         <input
           type="email"
           name="guestEmail"
@@ -80,11 +95,10 @@ const [reservation, setReservation] = useState({
             ))}
         </select>
 
-        <button type="submit">Create</button>
+        <button type="submit">{id ? "Update" : "Create"}</button>
       </form>
     </div>
   );
 };
 
-export default CreateReservation;
-
+export default ReservationForm;
