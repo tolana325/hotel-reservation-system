@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "../api/axios";
+import Modal from "../components/Modal";
+import Spinner from "../components/Spinner";
 
 const ReservationEditCreate = () => {
   const { id } = useParams(); 
   const navigate = useNavigate();
+   const isEditing = Boolean(id);
 
   const [reservation, setReservation] = useState({
     guestEmail: "",
@@ -14,16 +17,24 @@ const ReservationEditCreate = () => {
   });
 
   const [roomTypes, setRoomTypes] = useState([]);
+ const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    axios.get("/room-types").then((response) => {
-      setRoomTypes(response.data);
-    });
+    setLoading(true);
+
+    axios.get("/room-types")
+     .then((response) => setRoomTypes(response.data))
+      .catch(() => setError("Oops something went wrong"))
+      .finally(() => setLoading(false));
 
     if (id) {
-      axios.get(`/reservations/${id}`).then((response) => {
-        setReservation(response.data);
-      });
+        setLoading(true);
+
+      axios.get(`/reservations/${id}`)
+     .then((response) => setReservation(response.data))
+        .catch(() => setError("Oops something went wrong"))
+        .finally(() => setLoading(false));
     }
   }, [id]);
 
@@ -34,20 +45,27 @@ const ReservationEditCreate = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+      setLoading(true);
 
     if (id) {
-      axios.put(`/reservations/${id}`, reservation).then(() => {
-        navigate("/reservations");
-      });
+      axios.put(`/reservations/${id}`, reservation)
+      .then(() => 
+        navigate("/reservations"))
+    .catch(() => setError("Oops something went wrong"))
+        .finally(() => setLoading(false));
     } else {
-      axios.post("/reservations", reservation).then(() => {
-        navigate("/reservations");
-      });
+      axios.post("/reservations", reservation)
+       .then(() => navigate("/reservations"))
+        .catch(() => setError("Oops something went wrong"))
+        .finally(() => setLoading(false));
     }
   };
 
   return (
     <div>
+          {loading && <Spinner />}
+      {error && <Modal message={error} reset={() => setError("")} />}
+        
       <h2>{id ? "Edit Reservation" : "Create Reservation"}</h2>
 
       <form onSubmit={handleSubmit}>

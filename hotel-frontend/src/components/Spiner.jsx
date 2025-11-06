@@ -1,6 +1,10 @@
-
-
-// style wrapper around div html element to show spinner with css
-const Spinner = () => <div />;
+const Spinner = () => {
+  return (
+    <div>
+      <p>Loading...</p>
+    </div>
+  );
+};
 
 export default Spinner;
+

@@ -1,17 +1,27 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "../api/axios";
+import Modal from "../components/Modal";
+import Spinner from "../components/Spiner";
 
 const Reservations = () => {
  const [reservations, setReservations] = useState([]);
-
+ const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(()=>{
+     setLoading(true); 
     axios .get("/reservations")
     .then((response)=>{
       setReservations(response.data)
     })
-  }, []);
+     .catch(() => {
+        setError("Oops something went wrong");
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []); 
 
    const handleDelete = (id) => {
     axios.delete(`/reservations/${id}`).then(() => {
@@ -20,6 +30,10 @@ const Reservations = () => {
   };
    return (
     <div>
+       {loading && <Spinner />}
+
+      {error && <Modal message={error} reset={() => setError("")} />}
+        
       <h2>Reservations</h2>
   <button>
      <Link to="/reservations/create">Create</Link>
