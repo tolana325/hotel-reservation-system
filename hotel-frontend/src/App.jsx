@@ -3,8 +3,9 @@ import { useState, useEffect } from "react";
 import NavBar from "./components/NavBar";
 import Login from "./pages/Login";
 import Reservations from "./pages/Reservations";
-import RoomTypes from "./pages/RoomTypes";
 import ReservationEditCreate from "./pages/ReservationEditCreate";
+import RoomTypes from "./pages/RoomTypes";
+import RoomTypesEditCreate from "./pages/RoomTypeEditCreate";
 
 
 const App = () => {
@@ -47,7 +48,10 @@ const App = () => {
         <Route path="/reservations/create" element={<ReservationEditCreate />} />
         <Route path="/reservations/edit/:id" element={<ReservationEditCreate/>} />
 
-        <Route path="/room-types" element={<RoomTypes />} />
+       <Route path="/room-types" element={<RoomTypes />} />
+<Route path="/room-types/create" element={<RoomTypesEditCreate />} />
+<Route path="/room-types/edit/:id" element={<RoomTypesEditCreate />} />
+
       </Routes>
     </Router>
   );
