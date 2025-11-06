@@ -13,6 +13,11 @@ const Reservations = () => {
     })
   }, []);
 
+   const handleDelete = (id) => {
+    axios.delete(`/reservations/${id}`).then(() => {
+      setReservations((prev) => prev.filter((res) => res.id !== id));
+    });
+  };
    return (
     <div>
       <h2>Reservations</h2>
@@ -30,7 +35,7 @@ const Reservations = () => {
 <Link to={`/reservations/edit/${res.id}`}>
       <button>Edit</button>
     </Link>
-    <button>Delete</button>
+   <button onClick={() => handleDelete(res.id)}>Delete</button>
 
           </div>
         ))}

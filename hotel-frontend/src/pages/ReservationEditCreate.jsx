@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "../api/axios";
 
-const ReservationForm = () => {
+const ReservationEditCreate = () => {
   const { id } = useParams(); 
   const navigate = useNavigate();
 
@@ -101,4 +101,4 @@ const ReservationForm = () => {
   );
 };
 
-export default ReservationForm;
+export default ReservationEditCreate;

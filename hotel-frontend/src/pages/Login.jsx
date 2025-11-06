@@ -1,21 +1,33 @@
 import { useState } from "react";
+import axios from "../api/axios";
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    if (email === "manager@hotelapi.com" 
-      && 
-      password === "password") {
-      onLogin("manager");
-    } else if (email === "employee@hotelapi.com" && password === "password") {
-      onLogin("employee");
-    } else {
-      setError("Invalid email or password");
+ try {
+      
+      const response = await axios.post("/login", { email, password });
+
+      
+      const token = response.data.token;
+      
+if (token) {
+        sessionStorage.setItem("token", token);
+        sessionStorage.setItem("userRole", "manager"); 
+        onLogin("manager");
+      } else {
+        setError("Invalid login credentials."); 
+      }
+
+    } catch (error) {
+      console.log("Login failed:", error);
+      setError("Invalid login credentials."); 
     }
   };
 
@@ -27,8 +39,8 @@ const Login = ({ onLogin }) => {
         <label>Email:</label>
         <input
           type="email"
-          value={email} //connect the input to the state
-          onChange={(e) => setEmail(e.target.value)} //update the state
+          value={email} 
+          onChange={(e) => setEmail(e.target.value)} 
         />
 
         <label>Password:</label>

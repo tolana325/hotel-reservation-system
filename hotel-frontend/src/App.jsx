@@ -4,8 +4,8 @@ import NavBar from "./components/NavBar";
 import Login from "./pages/Login";
 import Reservations from "./pages/Reservations";
 import RoomTypes from "./pages/RoomTypes";
-import EditReservation from "./pages/EditReservation";
-import CreateReservation from "./pages/CreateReservation";
+import ReservationEditCreate from "./pages/ReservationEditCreate";
+
 
 const App = () => {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -44,8 +44,8 @@ const App = () => {
         />
 
         <Route path="/reservations" element={<Reservations />} />
-        <Route path="/reservations/create" element={<CreateReservation />} />
-        <Route path="/reservations/edit/:id" element={<EditReservation />} />
+        <Route path="/reservations/create" element={<ReservationEditCreate />} />
+        <Route path="/reservations/edit/:id" element={<ReservationEditCreate/>} />
 
         <Route path="/room-types" element={<RoomTypes />} />
       </Routes>
