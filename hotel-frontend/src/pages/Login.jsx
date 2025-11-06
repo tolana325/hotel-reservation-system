@@ -10,24 +10,15 @@ const Login = ({ onLogin }) => {
     e.preventDefault();
     setError("");
 
- try {
+
       
       const response = await axios.post("/login", { email, password });
-
       
-      const token = response.data.token;
-      
-if (token) {
-        sessionStorage.setItem("token", token);
-        sessionStorage.setItem("userRole", "manager"); 
-        onLogin("manager");
-      } else {
-        setError("Invalid login credentials."); 
-      }
-
-    } catch (error) {
-      console.log("Login failed:", error);
-      setError("Invalid login credentials."); 
+  if (response.data && response.data.token) {
+      sessionStorage.setItem("token", response.data.token);
+      onLogin("manager"); 
+    } else {
+      setError("Incorrect login or password");
     }
   };
 
