@@ -46,7 +46,6 @@ const RoomTypes = () => {
           </Link>
         </div>
       ))}
-       {error && <Modal message={error} reset={() => setError("")} />}
     </div>
   );
 };

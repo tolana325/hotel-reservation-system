@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "../api/axios";
 import Modal from "../components/Modal";
-import Spinner from "../components/Spiner";
+import Spinner from "../components/Spinner";
 
 const Reservations = () => {
  const [reservations, setReservations] = useState([]);
@@ -33,7 +33,7 @@ const Reservations = () => {
        {loading && <Spinner />}
 
       {error && <Modal message={error} reset={() => setError("")} />}
-        
+
       <h2>Reservations</h2>
   <button>
      <Link to="/reservations/create">Create</Link>

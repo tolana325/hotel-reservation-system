@@ -18,7 +18,7 @@ const Login = ({ onLogin }) => {
       sessionStorage.setItem("token", response.data.token);
       onLogin("manager"); 
     } else {
-      setError("Incorrect login or password");
+      setError("Invalid email or password");
     }
   };
 
