@@ -11,13 +11,21 @@ const Login = ({ onLogin }) => {
     setError("");
 
 
-      
+      try {
       const response = await axios.post("/login", { email, password });
       
   if (response.data && response.data.token) {
       sessionStorage.setItem("token", response.data.token);
-      onLogin("manager"); 
-    } else {
+    const role = email.includes("manager") ? "manager" : "employee";
+  sessionStorage.setItem("userRole", role);
+
+ await onLogin(role);
+ Navigate("/reservations");
+} else {
+  setError("Invalid email or password");
+}
+  } catch {
+      // Если сервер вернул ошибку (например, 401), отобразится это сообщение
       setError("Invalid email or password");
     }
   };

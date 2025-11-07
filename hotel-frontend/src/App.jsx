@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route,Navigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Login from "./pages/Login";
@@ -40,9 +40,13 @@ const App = () => {
         <Route
           path="/"
           element={
-            loggedIn ? <Reservations /> : <Login onLogin={handleLogin} />
-          }
-        />
+          loggedIn ? (
+        <Navigate to="/reservations" replace />
+      ) : (
+        <Login onLogin={handleLogin} />
+      )
+    }
+  />
 
         <Route
           path="/reservations"
