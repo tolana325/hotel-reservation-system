@@ -4,69 +4,102 @@ import api from "../api/axios";
 import Modal from "../components/Modal";
 import Spinner from "../components/Spinner";
 
+/**
+ * Reservations component
+ * Displays all hotel reservations and allows editing or deleting them.
+ * Also loads room types to show names and calculate total cost.
+ */
 const Reservations = () => {
- const [reservations, setReservations] = useState([]);
+  // state for reservations list, room types, error message, and loading status
+  const [reservations, setReservations] = useState([]);
   const [roomTypes, setRoomTypes] = useState([]);
- const [error, setError] = useState("");
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(()=>{
-     setLoading(true); 
-   Promise.all([api.get("/reservations"), api.get("/room-types")])
-      .then(([resReservations, resRoomTypes]) => {
-        setReservations(resReservations.data);
-        setRoomTypes(resRoomTypes.data);
+  /**
+   * useEffect runs once when the page loads.
+   * It fetches both reservations and room types from the backend.
+   */
+  useEffect(() => {
+    setLoading(true);
+
+    Promise.all([api.get("/reservations"), api.get("/room-types")])
+      .then(([reservationsResponse, roomTypesResponse]) => {
+        setReservations(reservationsResponse.data);
+        setRoomTypes(roomTypesResponse.data);
       })
-     .catch(() => {
+      .catch(() => {
         setError("Oops something went wrong");
       })
       .finally(() => {
         setLoading(false);
       });
-  }, []); 
+  }, []);
 
-   const handleDelete = (id) => {
+  /**
+   * Deletes a reservation by ID and updates the list.
+   * @param {number} id - The reservation ID to delete.
+   */
+  const handleDelete = (id) => {
     api.delete(`/reservations/${id}`).then(() => {
-      setReservations((prev) => prev.filter((res) => res.id !== id));
+      // remove deleted reservation from local state
+      setReservations((previousReservations) =>
+        previousReservations.filter((reservation) => reservation.id !== id)
+      );
     });
   };
-    const getRoomTypeName = (id) => {
-    const type = roomTypes.find((t) => t.id === id);
+
+  /**
+   * Finds and returns the name of a room type by its ID.
+   * @param {number} id - The ID of the room type.
+   * @returns {string} The room type name or an empty string if not found.
+   */
+  const getRoomTypeName = (id) => {
+    const type = roomTypes.find((t) => type.id === id);
     return type ? type.name : "";
   };
 
-    const getTotalCost = (reservation) => {
-    const type = roomTypes.find((t) => t.id === reservation.roomTypeId);
+  /**
+   * Calculates the total cost for a reservation.
+   * @param {object} reservation - The reservation object.
+   * @returns {number|string} Total cost or empty string if not found.
+   */
+  const getTotalCost = (reservation) => {
+    const type = roomTypes.find((type) => type.id === reservation.roomTypeId);
     return reservation.numberOfNights * type.rate;
   };
 
-  
-   return (
+  return (
     <div>
-       {loading && <Spinner />}
-
+      {/* Spinner shows while data is loading */}
+      {loading && <Spinner />}
+      {/* Modal shows when there is a server error */}
       {error && <Modal message={error} reset={() => setError("")} />}
 
       <h2>Reservations</h2>
-    <Link to="/reservations/create">
+
+      {/* Button to go to the Create Reservation page */}
+      <Link to="/reservations/create">
         <button>Create</button>
       </Link>
-      
-        {reservations.map((res) => (
-          <div key={res.id}>
-            <p>Email: {res.guestEmail}</p>
-    <p>Room Type:{getRoomTypeName(res.roomTypeId)}</p>
-    <p>Check-In: {res.checkInDate}</p>
-    <p>Nights: {res.numberOfNights}</p>
-    <p>Total Cost: ${getTotalCost(res)}</p>
-<Link to={`/reservations/edit/${res.id}`}>
-      <button>Edit</button>
-    </Link>
-   <button onClick={() => handleDelete(res.id)}>Delete</button>
 
-          </div>
-        ))}
-    
+      {/* Loop through and display each reservation */}
+      {reservations.map((res) => (
+        <div key={res.id}>
+          <p>Email: {res.guestEmail}</p>
+          <p>Room Type:{getRoomTypeName(res.roomTypeId)}</p>
+          <p>Check-In: {res.checkInDate}</p>
+          <p>Nights: {res.numberOfNights}</p>
+          <p>Total Cost: ${getTotalCost(res)}</p>
+
+          {/* Edit and Delete buttons */}
+          <Link to={`/reservations/edit/${res.id}`}>
+            <button>Edit</button>
+          </Link>
+
+          <button onClick={() => handleDelete(res.id)}>Delete</button>
+        </div>
+      ))}
     </div>
   );
 };
