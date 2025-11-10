@@ -55,7 +55,7 @@ const Reservations = () => {
    * @returns {string} The room type name or an empty string if not found.
    */
   const getRoomTypeName = (id) => {
-    const type = roomTypes.find((t) => type.id === id);
+    const type = roomTypes.find((type) => type.id === id);
     return type ? type.name : "";
   };
 
@@ -84,20 +84,20 @@ const Reservations = () => {
       </Link>
 
       {/* Loop through and display each reservation */}
-      {reservations.map((res) => (
-        <div key={res.id}>
-          <p>Email: {res.guestEmail}</p>
-          <p>Room Type:{getRoomTypeName(res.roomTypeId)}</p>
-          <p>Check-In: {res.checkInDate}</p>
-          <p>Nights: {res.numberOfNights}</p>
-          <p>Total Cost: ${getTotalCost(res)}</p>
+      {reservations.map((reservation) => (
+        <div key={reservation.id}>
+          <p>Email: {reservation.guestEmail}</p>
+          <p>Room Type:{getRoomTypeName(reservation.roomTypeId)}</p>
+          <p>Check-In: {reservation.checkInDate}</p>
+          <p>Nights: {reservation.numberOfNights}</p>
+          <p>Total Cost: ${getTotalCost(reservation)}</p>
 
           {/* Edit and Delete buttons */}
-          <Link to={`/reservations/edit/${res.id}`}>
+          <Link to={`/reservations/edit/${reservation.id}`}>
             <button>Edit</button>
           </Link>
 
-          <button onClick={() => handleDelete(res.id)}>Delete</button>
+          <button onClick={() => handleDelete(reservation.id)}>Delete</button>
         </div>
       ))}
     </div>

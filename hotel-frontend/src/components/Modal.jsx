@@ -1,6 +1,9 @@
-
 import Button from './Button';
 
+/**
+ * Modal component
+ * Shows an overlay message for errors
+ */
 const Modal = (props) => {
   const { message, reset } = props;
 

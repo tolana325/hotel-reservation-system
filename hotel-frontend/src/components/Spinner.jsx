@@ -1,3 +1,7 @@
+/**
+ * Spinner component
+ * Displays a loading animation during data fetching.
+ */
 const Spinner = () => {
   return (
     <div>

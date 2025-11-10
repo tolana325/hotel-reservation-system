@@ -1,5 +1,5 @@
 import { NavLink, Link } from "react-router-dom";
-
+import { navLinkStyle } from "../utils/nav";
 /**
  * NavBar component
  * Displays the navigation bar at the top of the app.
@@ -19,10 +19,10 @@ const NavBar = ({ loggedIn, role, logout }) => {
       {loggedIn && (
         <>
           {/* Link to Reservations page */}
-          <NavLink to="/reservations">Reservations</NavLink>
+          <NavLink to="/reservations" style={navLinkStyle}>Reservations</NavLink>
 
           {/* Show Room Types link only for manager*/}
-          {role === "manager" && <NavLink to="/room-types">Room Types</NavLink>}
+          {role === "manager" && <NavLink to="/room-types" style={navLinkStyle}>Room Types</NavLink>}
 
           {/* Logout link — calls logout function and redirects to login page */}
           <Link to="/" onClick={logout}>
