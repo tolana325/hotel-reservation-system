@@ -82,12 +82,16 @@ const ReservationEditCreate = () => {
   setErrors({});
    setLoading(true);
 
-     const payload = {
-      guestEmail,
-      checkInDate,
-      numberOfNights: Number(numberOfNights),
-      roomTypeId: Number(roomTypeId),
-    };
+   const user = sessionStorage.getItem("email");
+const payload = {
+  user, 
+  guestEmail,
+  checkInDate,
+  numberOfNights: Number(numberOfNights),
+  roomTypeId: Number(roomTypeId),
+};
+
+
 
     const request = isEditing
       ? api.put(`/reservations/${id}`, payload)

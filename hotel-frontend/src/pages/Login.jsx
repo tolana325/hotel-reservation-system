@@ -2,34 +2,45 @@ import { useState } from "react";
 import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 
-
-
+/**
+ * Login component
+ * Shows a login form with email and password.
+ * When user logs in, it saves the token and user role in sessionStorage.
+ * Then it navigates to the Reservations page.
+ */
 const Login = ({ onLogin }) => {
+  // state for user email, password, and error message
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-   const navigate = useNavigate();
 
+  // hook to navigate to another page
+  const navigate = useNavigate();
+
+    /**
+   * Handles form submission.
+   * Sends login request to backend and saves token.
+   * Redirects user to /reservations if login is successful.
+   */
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
+    e.preventDefault();// stop page reload
+    setError(""); // clear previous error
 
-
-      try {
+    try {
       const response = await api.post("/login", { email, password });
-      
-  if (response.data && response.data.token) {
-      sessionStorage.setItem("token", response.data.token);
-    const role = email.includes("manager") ? "manager" : "employee";
-  sessionStorage.setItem("userRole", role);
 
- await onLogin(role);
- navigate("/reservations");
-} else {
-  setError("Invalid email or password");
-}
-  } catch {
-     
+      if (response.data && response.data.token) {
+        sessionStorage.setItem("token", response.data.token);
+        sessionStorage.setItem("email", email);
+        const role = email.includes("manager") ? "manager" : "employee";
+        sessionStorage.setItem("userRole", role);
+
+        await onLogin(role);
+        navigate("/reservations");
+      } else {
+        setError("Invalid email or password");
+      }
+    } catch {
       setError("Invalid email or password");
     }
   };
@@ -42,8 +53,8 @@ const Login = ({ onLogin }) => {
         <label>Email:</label>
         <input
           type="email"
-          value={email} 
-          onChange={(e) => setEmail(e.target.value)} 
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
         />
 
         <label>Password:</label>
