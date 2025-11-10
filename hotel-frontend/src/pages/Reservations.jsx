@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "../api/axios";
+import api from "../api/axios";
 import Modal from "../components/Modal";
 import Spinner from "../components/Spinner";
 
@@ -12,7 +12,7 @@ const Reservations = () => {
 
   useEffect(()=>{
      setLoading(true); 
-   Promise.all([axios.get("/reservations"), axios.get("/room-types")])
+   Promise.all([api.get("/reservations"), api.get("/room-types")])
       .then(([resReservations, resRoomTypes]) => {
         setReservations(resReservations.data);
         setRoomTypes(resRoomTypes.data);
@@ -26,22 +26,21 @@ const Reservations = () => {
   }, []); 
 
    const handleDelete = (id) => {
-    axios.delete(`/reservations/${id}`).then(() => {
+    api.delete(`/reservations/${id}`).then(() => {
       setReservations((prev) => prev.filter((res) => res.id !== id));
     });
+  };
+    const getRoomTypeName = (id) => {
+    const type = roomTypes.find((t) => t.id === id);
+    return type ? type.name : "";
   };
 
     const getTotalCost = (reservation) => {
     const type = roomTypes.find((t) => t.id === reservation.roomTypeId);
-    if (!type) return "—";
     return reservation.numberOfNights * type.rate;
   };
 
   
-  const getRoomTypeName = (reservation) => {
-    const type = roomTypes.find((t) => t.id === reservation.roomTypeId);
-    return type ? type.name : "—";
-  };
    return (
     <div>
        {loading && <Spinner />}
@@ -56,7 +55,7 @@ const Reservations = () => {
         {reservations.map((res) => (
           <div key={res.id}>
             <p>Email: {res.guestEmail}</p>
-    <p>Room Type:{getRoomTypeName(res)}</p>
+    <p>Room Type:{getRoomTypeName(res.roomTypeId)}</p>
     <p>Check-In: {res.checkInDate}</p>
     <p>Nights: {res.numberOfNights}</p>
     <p>Total Cost: ${getTotalCost(res)}</p>

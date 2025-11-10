@@ -1,6 +1,4 @@
 
-
-// style wrapper around button html element
 const Button = (props) => {
   const { children, onClick } = props;
 

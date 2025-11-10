@@ -1,10 +1,14 @@
 import { useState } from "react";
-import axios from "../api/axios";
+import api from "../api/axios";
+import { useNavigate } from "react-router-dom";
+
+
 
 const Login = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -12,7 +16,7 @@ const Login = ({ onLogin }) => {
 
 
       try {
-      const response = await axios.post("/login", { email, password });
+      const response = await api.post("/login", { email, password });
       
   if (response.data && response.data.token) {
       sessionStorage.setItem("token", response.data.token);
@@ -20,12 +24,12 @@ const Login = ({ onLogin }) => {
   sessionStorage.setItem("userRole", role);
 
  await onLogin(role);
- Navigate("/reservations");
+ navigate("/reservations");
 } else {
   setError("Invalid email or password");
 }
   } catch {
-      // Если сервер вернул ошибку (например, 401), отобразится это сообщение
+     
       setError("Invalid email or password");
     }
   };
