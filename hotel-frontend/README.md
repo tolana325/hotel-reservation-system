@@ -1,414 +1,163 @@
-Hotel Bookings API
-API for the Hotel Bookings Frontend Frameworks module project.
+# Hotel Bookings API & Frontend Project
 
-Usage
-This API will be hosted on localhost:8080 and requires access to a Postgres database on port 5432.
+## Overview
 
-Starting the Application with Postgres
+This project includes both a **Spring Boot Backend** and a **React Frontend**, working together to manage hotel reservations and room types.
 
-Ensure that your postgres database is available and configured with the following options:
+The application allows two types of users — **Manager** and **Employee** — to log in and perform actions such as creating, editing, or viewing reservations and room types. Managers have extended permissions to edit and create room types.
 
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=root
-PORT=5432
+The backend runs on **localhost:8080**, while the frontend runs on **localhost:5173**.
 
 
-The DataLoader class in the data package will load a few examples of each entity (Users, Reservation, Room Type) into the database after the service starts up.
+## Setup Instructions
 
 
-Running the Application
+### Backend Setup (Spring Boot)
 
-Navigate to src\main\java\edu\midlands for AppRunner.java
-If starting in Intellij right click Application, then click run.
-After this has been done, the application may be run subsequently with the green play symbol in the top right corner. Ensure the dropdown selection is at HotelApiApplication.
+1. Ensure **PostgreSQL** is installed and running on port `5432`.
 
+2. Configure your database in `application.properties`:
 
-Autoloaded Users
+   * `POSTGRES_USER=postgres`
+   * `POSTGRES_PASSWORD=root`
+   * `PORT=5432`
 
+3. Open the backend project and run `AppRunner.java`.
 
+   * In IntelliJ: Right-click the class → **Run**.
 
-If you want to...
-Use this method...
-And this URI...
+4. DataLoader automatically loads sample data for **Users**, **Reservations**, and **Room Types**.
 
-
-
-
-Login as a manager or employee
-POST
-http://localhost:8080/login
+5. Verify the API is running by visiting: `http://localhost:8080/login`.
 
 
+### Frontend Setup (React)
+
+1. Open the frontend project directory in VS Code.
+
+2. Run the following commands in the terminal:
+
+   * `npm install`  -> installs dependencies
+   * `npm run dev` -> starts the application
+
+3. The application will open at `http://localhost:5173/`.
 
 
-Manager
-email: manager@hotelapi.com
-password: password
+## Connecting Frontend and Backend
 
-Employee
-email: employee@hotelapi.com
-password: password
+The frontend uses **Axios** to communicate with the backend API. Axios is configured in a helper file (`src/api/axios.js`) with a base URL pointing to `http://localhost:8080`.
 
-Parameters
-The User Credential object has the following properties:
+Example of a GET request:
+
+api.get("/reservations")
+
+Example of a POST request:
+
+api.post("/reservations", payload)
+
+Each request includes authentication headers stored in **Session Storage** after login.
 
 
-email. String. The user's email.
+## Login Information
 
-password. String. The user's password.
+To test the application, use one of the predefined accounts:
 
-Example JSON object to use when sending a POST request to login:
+**Manager:**
+`email: manager@hotelapi.com`
+`password: password`
+
+**Employee:**
+`email: employee@hotelapi.com`
+`password: password`
+
+After login, a **JWT token** is stored in Session Storage to authenticate future requests.
+
+## API Endpoints
+
+### Login
+
+`POST /login`
+
+**Example JSON:**
+{
+  "email": "manager@hotelapi.com",
+  "password": "password"
+}
+
+### Reservation API
+
+* **GET /reservations** – Retrieve all reservations
+* **GET /reservations/{id}** – Retrieve reservation by ID
+* **POST /reservations** – Create a new reservation
+* **PUT /reservations/{id}** – Update a reservation
+* **DELETE /reservations/{id}** – Delete a reservation
+
+**Example JSON:**
 
 {
-    "email": "manager@hotelapi.com",
-    "password": "password"
+  "user": "manager@hotelapi.com",
+  "guestEmail": "guest@email.com",
+  "roomTypeId": 1,
+  "checkInDate": "06-01-2022",
+  "numberOfNights": 3
 }
 
 
+### Room Type API
 
-Response Messages
+* **GET /room-types** – Retrieve all room types
+* **GET /room-types/{id}** – Retrieve by ID
+* **POST /room-types** – Create a new room type
+* **PUT /room-types/{id}** – Update a room type
 
-
-
-HTTP Status Code
-Reason
-
-
-
-
-200
-OK - Returns a JSON Web Token (JWT). This token can then be used to access the Reservation and Room Type APIs.
-
-
-400
-Bad Request - Check your inputs for invalid entries
-
-
-403
-Forbidden - Ensure you're making a POST request
-
-
-
-
-Reservation API
-
-
-
-If you want to...
-Use this method...
-And this URI...
-
-
-
-
-Create a reservation
-POST
-http://localhost:8080/reservations
-
-
-Read all reservations
-GET
-http://localhost:8080/reservations
-
-
-Read a reservation by id
-GET
-http://localhost:8080/reservations/{id}
-
-
-Update a reservation
-PUT
-http://localhost:8080/reservations/{id}
-
-
-Delete a reservation
-DELETE
-http://localhost:8080/reservations/{id}
-
-
-
-
-Parameters
-The Reservation object has the following properties:
-
-
-id. Long. Number. The unique identifier for a record in the database. The id is auto-generated, so
-you do not need to include it when creating a new reservation.
-
-user. String. The user's email.
-
-guestEmail. String. The guest's email.
-
-RoomTypeId. Long. The id of the room type.
-
-checkInDate. String. The guest's check in date.
-
-numberOfNights. int. The number of nights the guest will be staying.
-
-Example JSON object to use when creating a reservation (POST):
+**Example JSON:**
 
 {
-    "user": "manager@hotelapi.com",
-    "guestEmail": "guestEmail@guest.com",
-    "roomTypeId": 1,
-    "checkInDate": "06-01-2022",
-    "numberOfNights": 3,
+  "name": "King Suite",
+  "description": "Spacious king bed with ocean view",
+  "rate": 149.99,
+  "active": true
 }
 
 
-Example JSON object to use when updating a reservation (PUT) - must include id property:
+## Frontend Features
 
-{
-    "id": 1,
-    "user": "employee@hotelapi.com",
-    "guestEmail": "bobRoss@gmail.com",
-    "roomTypeId": 1,
-    "checkInDate": "01-01-2020",
-    "numberOfNights": 2
-}
+* **Login Page:** Validates email and password, redirects to reservations.
+* **Navbar:** Updates based on user role (Manager or Employee).
+* **Reservations Page:** Displays all reservations with edit/delete options.
+* **Room Types Page:** Managers can create, edit, and view all room types.
+* **Validation:** Form inputs are validated using helper functions in `utils/validation.js`.
+* **Error Handling:** Shows error modals and loading spinners for all API calls.
+* **404 Page:** Displays a simple message when navigating to a non-existent route.
 
 
+## Linting
 
-Response Messages
-GET - Fetch all reservations or fetch a reservation by id
+This project uses **ESLint** with the **Airbnb Style Guide** to ensure code quality.
 
+### To Run Linting:
 
+npm run lint
 
-HTTP Status Code
-Reason
+All files must pass linting with zero errors (except line endings).
 
+## Testing
 
+The testing setup uses **Jest** and **React Testing Library**. Unit and snapshot tests ensure components render correctly and API functions behave as expected.
 
+### To Run Tests:
 
-200
-OK - If no id provided, returns all reservations. If id is provided, returns a single reservation associated with that id
+npm run test
 
+## Styling
 
-404
-Not Found - The id for that reservation does not exist
+Basic styling is added through CSS, Bootstrap library.
 
 
-403
-Forbidden - Ensure you're logged in
+## Error Handling & Loading
 
+* All API errors are displayed through a `Modal` component.
+* The `Spinner` component shows while fetching or submitting data.
+* The app gracefully handles `403` (Unauthorized) and `404` (Not Found) errors.
 
 
-POST - Creating a reservation
-
-
-
-HTTP Status Code
-Reason
-
-
-
-
-201
-Created - Returns created JSON object
-
-
-400
-Bad Request - Check your inputs for invalid entries
-
-
-403
-Forbidden - Ensure you're logged in
-
-
-405
-Method Not Allowed - Ensure the URI includes the id of the reservation you're trying to update
-
-
-
-PUT - Updating a reservation
-
-
-
-HTTP Status Code
-Reason
-
-
-
-
-200
-OK - Returns updated JSON object
-
-
-400
-Bad Request - Check your inputs for invalid entries
-
-
-403
-Forbidden - Ensure you're logged in
-
-
-405
-Method Not Allowed - Ensure the URI includes the id of the reservation you're trying to update
-
-
-
-DELETE - Deleting a reservation
-
-
-
-HTTP Status Code
-Reason
-
-
-
-
-204
-No Content - Deletes reservation
-
-
-403
-Forbidden - Ensure you're logged in
-
-
-
-
-Room Type API
-
-
-
-If you want to...
-Use this method...
-And this URI...
-
-
-
-
-Create a room types
-POST
-http://localhost:8080/room-types
-
-
-Read all room types
-GET
-http://localhost:8080/room-types
-
-
-Read a room types by id
-GET
-http://localhost:8080/room-types/{id}
-
-
-Update a room types
-PUT
-http://localhost:8080/room-types/{id}
-
-
-
-
-Parameters
-The Room Type object has the following properties:
-
-
-id. Long. Number. The unique identifier for a record in the database. The id is auto-generated, so
-you do not need to include it when creating a new room type.
-
-name. String. The room name.
-
-description. String. The room type description.
-
-rate. BigDecimal. The cost of the room per night.
-
-active. Boolean. The status of the room: active or inactive.
-
-Example JSON object to use when creating a room type (POST):
-
-{
-    "name": "King",
-    "description": "Single king non-smoking",
-    "rate": 129.99,
-    "active": true
-}
-
-
-Example JSON object to use when updating a room type (PUT) - must include id property:
-
-{
-    "id": 1,
-    "name": "King",
-    "description": "Single king non-smoking",
-    "rate": 129.99,
-    "active": true
-}
-
-
-
-Response Messages
-GET - Fetch all room types or fetch a room type by id
-
-
-
-HTTP Status Code
-Reason
-
-
-
-
-200
-OK - If no id provided, returns all room types. If id is provided, returns a single room type associated with that id
-
-
-404
-Not Found - The id for that room type does not exist
-
-
-403
-Forbidden - Ensure you're logged in
-
-
-
-POST - Creating a room type
-
-
-
-HTTP Status Code
-Reason
-
-
-
-
-201
-Created - Returns created JSON object
-
-
-400
-Bad Request - Check your inputs for invalid entries
-
-
-403
-Forbidden - Ensure you're logged in
-
-
-405
-Method Not Allowed - Ensure the URI includes the id of the room type you're trying to update
-
-
-
-PUT - Updating a room type
-
-
-
-HTTP Status Code
-Reason
-
-
-
-
-200
-OK - Returns updated JSON object
-
-
-400
-Bad Request - Check your inputs for invalid entries
-
-
-403
-Forbidden - Ensure you're logged in
-
-
-405
-Method Not Allowed - Ensure the URI includes the id o
