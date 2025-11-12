@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import Modal from "../components/Modal";
-import Spinner from "../components/Spinner";
+import LoadingSpinner from "../components/Spinner";
 import {
   isValidEmail,
   isValidDate,
@@ -128,59 +128,71 @@ const ReservationEditCreate = () => {
   };
 
   return (
-    <div>
+    <div className="form-card">
       {/* show spinner while loading */}
-      {loading && <Spinner />}
+      {loading && <LoadingSpinner />}
       {/* show modal when there is an error */}
       {error && <Modal message={error} reset={() => setError("")} />}
 
-      <h2>{isEditing ? "Edit Reservation" : "Create Reservation"}</h2>
+      <h2 className="text-center mb-4">{isEditing ? "Edit Reservation" : "Create Reservation"}</h2>
 
       {/* noValidate disables browser’s default validation */}
       <form onSubmit={handleSubmit} noValidate>
-        <label>Email:</label>
-        <input
-          type="email"
-          value={guestEmail}
-          onChange={(e) => setGuestEmail(e.target.value)}
-        />
-        {errors.guestEmail && <p>{errors.guestEmail}</p>}
+        <div className="mb-3 text-start">
+          <label className="form-label fw-semibold">Guest Email</label>
+          <input
+            type="email"
+            className="form-control"
+            value={guestEmail}
+            onChange={(e) => setGuestEmail(e.target.value)}
+          />
+          {errors.guestEmail && <p className="text-danger small">{errors.guestEmail}</p>}
+        </div>
 
-        <label>Check-In Date:</label>
-        <input
-          type="text"
-          value={checkInDate}
-          onChange={(e) => setCheckInDate(e.target.value)}
-        />
-        {errors.checkInDate && <p>{errors.checkInDate}</p>}
+        <div className="mb-3 text-start">
+          <label className="form-label fw-semibold">Check-In Date</label>
+          <input
+            type="text"
+            className="form-control"
+            value={checkInDate}
+            onChange={(e) => setCheckInDate(e.target.value)}
+          />
+          {errors.checkInDate && <p className="text-danger small">{errors.checkInDate}</p>}
+        </div>
 
-        <label>Number of Nights:</label>
-        <input
-          type="number"
-          value={numberOfNights}
-          onChange={(e) => setNumberOfNights(e.target.value)}
-        />
-        {errors.numberOfNights && <p>{errors.numberOfNights}</p>}
+        <div className="mb-3 text-start">
+          <label className="form-label fw-semibold">Number of Nights</label>
+          <input
+            type="number"
+            className="form-control"
+            value={numberOfNights}
+            onChange={(e) => setNumberOfNights(e.target.value)}
+          />
+          {errors.numberOfNights && <p className="text-danger small">{errors.numberOfNights}</p>}
+        </div>
 
-        <label>Room Type:</label>
-        <select
-          value={roomTypeId}
-          onChange={(e) => setRoomTypeId(e.target.value)}
-        >
-          <option value="">Select a Room Type</option>
-          {roomTypes
-            .filter((type) => type.active)
-
-            .map((type) => (
-              <option key={type.id} value={type.id}>
-                {type.name}
+        <div className="mb-3 text-start">
+          <label className="form-label fw-semibold">Room Type</label>
+          <select
+            className="form-select"
+            value={roomTypeId}
+            onChange={(e) => setRoomTypeId(e.target.value)}
+          >
+            <option value="">Select a Room Type</option>
+            {roomTypes.filter((t) => t.active).map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
               </option>
             ))}
-        </select>
-        {errors.roomTypeId && <p>{errors.roomTypeId}</p>}
+          </select>
+          {errors.roomTypeId && <p className="text-danger small">{errors.roomTypeId}</p>}
+        </div>
 
-        {/* Submit Button */}
-        <button type="submit">{isEditing ? "Update" : "Create"}</button>
+        <div className="d-grid">
+          <button type="submit" className="btn btn-primary">
+            {isEditing ? "Update" : "Create"}
+          </button>
+        </div>
       </form>
     </div>
   );

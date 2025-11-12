@@ -1,14 +1,19 @@
+import Spinner from "react-bootstrap/Spinner";
+
 /**
- * Spinner component
- * Displays a loading animation during data fetching.
+ * ProtectedRoute component
+ * Restricts access to certain routes unless user is logged in.
  */
-const Spinner = () => {
+const LoadingSpinner = () => {
   return (
-    <div>
-      <p>Loading...</p>
+    <div className="d-flex justify-content-center align-items-center vh-100">
+      <Spinner animation="border" style={{
+          width: "3rem",
+          height: "3rem",
+          color: "#395a6f"
+        }} />
     </div>
   );
 };
 
-export default Spinner;
-
+export default LoadingSpinner;

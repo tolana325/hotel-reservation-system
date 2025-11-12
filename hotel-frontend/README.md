@@ -48,15 +48,12 @@ The backend runs on **localhost:8080**, while the frontend runs on **localhost:5
 The frontend uses **Axios** to communicate with the backend API. Axios is configured in a helper file (`src/api/axios.js`) with a base URL pointing to `http://localhost:8080`.
 
 Example of a GET request:
-
 api.get("/reservations")
 
 Example of a POST request:
-
 api.post("/reservations", payload)
 
-Each request includes authentication headers stored in **Session Storage** after login.
-
+Each request includes a JWT token stored in **Session Storage** after login.
 
 ## Login Information
 
@@ -70,15 +67,14 @@ To test the application, use one of the predefined accounts:
 `email: employee@hotelapi.com`
 `password: password`
 
-After login, a **JWT token** is stored in Session Storage to authenticate future requests.
-
 ## API Endpoints
 
 ### Login
 
 `POST /login`
 
-**Example JSON:**
+**Example:**
+
 {
   "email": "manager@hotelapi.com",
   "password": "password"
@@ -102,7 +98,6 @@ After login, a **JWT token** is stored in Session Storage to authenticate future
   "numberOfNights": 3
 }
 
-
 ### Room Type API
 
 * **GET /room-types** – Retrieve all room types
@@ -119,10 +114,9 @@ After login, a **JWT token** is stored in Session Storage to authenticate future
   "active": true
 }
 
-
 ## Frontend Features
 
-* **Login Page:** Validates email and password, redirects to reservations.
+* **Login Page:** Validates credentials and redirects to reservations.
 * **Navbar:** Updates based on user role (Manager or Employee).
 * **Reservations Page:** Displays all reservations with edit/delete options.
 * **Room Types Page:** Managers can create, edit, and view all room types.
@@ -130,10 +124,17 @@ After login, a **JWT token** is stored in Session Storage to authenticate future
 * **Error Handling:** Shows error modals and loading spinners for all API calls.
 * **404 Page:** Displays a simple message when navigating to a non-existent route.
 
-
 ## Linting
 
 This project uses **ESLint** with the **Airbnb Style Guide** to ensure code quality.
+
+- Install ESLint and dependencies:
+
+npm install eslint eslint-config-airbnb eslint-plugin-import eslint-plugin-react eslint-plugin-react-hooks --save-dev
+
+- Initialize ESLint:
+
+npx eslint --init
 
 ### To Run Linting:
 
@@ -141,23 +142,41 @@ npm run lint
 
 All files must pass linting with zero errors (except line endings).
 
-## Testing
+JSDoc comments describe each function or component
 
-The testing setup uses **Jest** and **React Testing Library**. Unit and snapshot tests ensure components render correctly and API functions behave as expected.
+## Testing 
+
+The testing setup uses **Vitest** and **React Testing Library** for unit and UI tests.
 
 ### To Run Tests:
 
+
 npm run test
+npm run test -- --coverage
+
+
+### Example Test Types:
+
+- Smoke tests – ensure components render correctly
+
+- Snapshot tests – check UI against previous output
+
+- DOM event tests – simulate user clicks
+
+- Async tests – handle API or delayed updates
+
+Snapshots are stored in **snapshots**.
+To update snapshots, press u during test execution.
 
 ## Styling
 
-Basic styling is added through CSS, Bootstrap library.
-
+The app uses Bootstrap and custom CSS in App.css.
 
 ## Error Handling & Loading
 
 * All API errors are displayed through a `Modal` component.
 * The `Spinner` component shows while fetching or submitting data.
-* The app gracefully handles `403` (Unauthorized) and `404` (Not Found) errors.
+
+
 
 

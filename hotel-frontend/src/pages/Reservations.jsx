@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/axios";
 import Modal from "../components/Modal";
-import Spinner from "../components/Spinner";
+import LoadingSpinner from "../components/Spinner";
+import Card from "../components/Card";
 
 /**
  * Reservations component
@@ -69,37 +70,46 @@ const Reservations = () => {
     return reservation.numberOfNights * type.rate;
   };
 
-  return (
-    <div>
+   return (
+    <div className="container mt-4">
       {/* Spinner shows while data is loading */}
-      {loading && <Spinner />}
+      {loading && <LoadingSpinner />}
+
       {/* Modal shows when there is a server error */}
       {error && <Modal message={error} reset={() => setError("")} />}
 
-      <h2>Reservations</h2>
+      <h2 className="text-center mb-4">Reservations</h2>
 
       {/* Button to go to the Create Reservation page */}
       <Link to="/reservations/create">
-        <button>Create</button>
+        <button className="btn btn-primary px-4 mb-4">Create</button>
       </Link>
 
-      {/* Loop through and display each reservation */}
-      {reservations.map((reservation) => (
-        <div key={reservation.id}>
-          <p>Email: {reservation.guestEmail}</p>
-          <p>Room Type:{getRoomTypeName(reservation.roomTypeId)}</p>
-          <p>Check-In: {reservation.checkInDate}</p>
-          <p>Nights: {reservation.numberOfNights}</p>
-          <p>Total Cost: ${getTotalCost(reservation)}</p>
+      {/* Cards grid */}
+      <div className="card-grid">
+        {reservations.map((reservation) => (
+          <Card key={reservation.id}>
+            <p>Guest Email: {reservation.guestEmail}</p>
+            <p>Room Type: {getRoomTypeName(reservation.roomTypeId)}</p>
+            <p>Check-In Date: {reservation.checkInDate}</p>
+            <p>Nights: {reservation.numberOfNights}</p>
+            <p>Total Cost: ${getTotalCost(reservation)}</p>
 
-          {/* Edit and Delete buttons */}
-          <Link to={`/reservations/edit/${reservation.id}`}>
-            <button>Edit</button>
-          </Link>
-
-          <button onClick={() => handleDelete(reservation.id)}>Delete</button>
-        </div>
-      ))}
+            {/* Edit and Delete buttons */}
+            <div className="d-flex justify-content-center gap-2 mt-3">
+              <Link to={`/reservations/edit/${reservation.id}`}>
+                <button className="btn btn-primary px-4">Edit</button>
+              </Link>
+              <button
+                className="btn btn-danger px-4"
+                onClick={() => handleDelete(reservation.id)}
+              >
+                Delete
+              </button>
+            </div>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 };

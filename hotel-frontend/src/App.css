@@ -1,7 +1,172 @@
+/* Layout */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+  margin: 0;
+  padding: 0;
+  width: 100%;
   text-align: center;
 }
 
+body {
+  padding-top: 90px;
+  background-color: #fff;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-bottom: 3px solid #6a1e55 !important;
+  box-shadow: 0 6px 12px rgba(106, 30, 85, 0.25) !important;
+  background-color: #fff !important;
+}
+
+.navbar-brand {
+  color: #6a1e55 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px;
+}
+
+.nav-link {
+  font-weight: 600;
+  color: #44667c !important;
+  text-decoration: none !important;
+  transition: 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #6a1e55 !important;
+  transform: translateY(-1px);
+}
+
+.nav-link.active {
+  color: #6a1e55 !important;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+/* Headings */
+h1,
+h2 {
+  color: #6a1e55;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* Cards */
+.card {
+  background-color: #fff;
+  border: 2px solid #6a1e55 !important;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(106, 30, 85, 0.25) !important;
+  width: 240px !important;
+  min-height: 280px !important;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: left !important;
+
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(106, 30, 85, 0.4) !important;
+}
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+  justify-items: center;
+  align-items: stretch;
+  margin: 0 auto;
+  max-width: 1300px;
+  padding: 40px 20px;
+}
+
+/* Buttons */
+.btn {
+  font-size: 0.9rem;
+  padding: 0.3rem 0.8rem;
+  width: 100px;
+  border-radius: 6px;
+}
+
+.btn-primary {
+  background-color: #44667c !important;
+  border-color: #44667c !important;
+}
+
+.btn-primary:hover {
+  background-color: #5c1746 !important;
+  border-color: #5c1746 !important;
+}
+
+.btn-danger {
+  background-color: #395a6f !important;
+  border-color: #395a6f !important;
+}
+
+.btn-danger:hover {
+  background-color: #5c1746 !important;
+  border-color: #5c1746 !important;
+}
+
+/* Login */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  padding-top: 6rem;
+}
+
+.text-danger {
+  color: #6a1e55 !important;
+}
+
+.form-control:focus {
+  border-color: #44667c !important;
+  box-shadow: 0 0 0 0.2rem rgba(68, 102, 124, 0.25) !important;
+}
+
+/* Forms */
+.form-card {
+  max-width: 450px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: #fff;
+  border: 2px solid #6a1e55;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(106, 30, 85, 0.25);
+}
+
+.form-card label {
+  font-weight: 600;
+  color: #44667c;
+  margin-bottom: 0.3rem;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  margin-bottom: 1rem;
+}
+
+.form-card button[type="submit"] {
+  width: 100%;
+  font-weight: 600;
+  padding: 0.6rem;
+}
+
+/* Checkbox */
+.form-check-input:checked {
+  background-color: #44667c !important;
+  border-color: #44667c !important;
+  box-shadow: 0 0 0 0.2rem rgba(68, 102, 124, 0.25) !important;
+}

@@ -56,30 +56,39 @@ const Login = ({ onLogin }) => {
    * Shows an error message if login fails.
    */
   return (
-    <div>
-      <h2>Login</h2>
+    <div className="login-container">
+  <div className="card p-4 shadow-sm" style={{ width: "350px" }}>
+    <h2 className="text-center mb-4 text-danger fw-bold">Login</h2>
 
-      {error && <p>{error}</p>}
+      {error && <p className="text-danger text-center fw-semibold">{error}</p>}
       
       <form onSubmit={handleSubmit}>
-        <label>Email:</label>
+        <div className="mb-3 text-start">
+        <label className="form-label fw-semibold">Email:</label>
         <input
           type="email"
+          className="form-control"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+</div>
 
-        <label>Password:</label>
+<div className="mb-3 text-start">
+        <label className="form-label fw-semibold">Password:</label>
         <input
           type="password"
+          className="form-control"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-
-        <button type="submit">Login</button>
+</div>
+<div className="d-grid">
+        <button type="submit" className="btn btn-primary">Login</button>
+        </div>
       </form>
+      </div>
     </div>
   );
 };
-
+  
 export default Login;

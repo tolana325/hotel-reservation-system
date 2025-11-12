@@ -1,35 +1,44 @@
 import { NavLink, Link } from "react-router-dom";
-import { navLinkStyle } from "../utils/nav";
 /**
  * NavBar component
  * Displays the navigation bar at the top of the app.
  * Shows different links depending on whether the user is logged in and their role.
- *
- * @param {boolean} loggedIn - true if the user is logged in
- * @param {string} role - the user role ('manager' or 'employee')
- * @param {function} logout - function to log the user out
  */
 const NavBar = ({ loggedIn, role, logout }) => {
   return (
-    <nav>
+    <nav className="navbar navbar-expand bg-light border-bottom shadow-sm">
+       <div className="container-fluid px-4 d-flex justify-content-between align-items-center">
       {/* Always show the company name */}
-      <h1>Hotel Bookings</h1>
+      <h1 className="navbar-brand text-danger fw-bold fs-3">Hotel Bookings</h1>
 
       {/* If the user is logged in, show the navigation links */}
       {loggedIn && (
-        <>
+        <ul className="navbar-nav ms-auto d-flex flex-row gap-4">
           {/* Link to Reservations page */}
-          <NavLink to="/reservations" style={navLinkStyle}>Reservations</NavLink>
+          <li className="nav-item">
+            <NavLink to="/reservations" className="nav-link">
+              Reservations
+            </NavLink>
+          </li>
 
           {/* Show Room Types link only for manager*/}
-          {role === "manager" && <NavLink to="/room-types" style={navLinkStyle}>Room Types</NavLink>}
+          {role === "manager" && (
+            <li className="nav-item">
+              <NavLink to="/room-types" className="nav-link ">
+                Room Types
+              </NavLink>
+            </li>
+          )}
 
           {/* Logout link — calls logout function and redirects to login page */}
-          <Link to="/" onClick={logout}>
-            Logout
-          </Link>
-        </>
+          <li className="nav-item">
+            <Link to="/" onClick={logout} className="nav-link ">
+              Logout
+            </Link>
+          </li>
+        </ul>
       )}
+      </div>
     </nav>
   );
 };

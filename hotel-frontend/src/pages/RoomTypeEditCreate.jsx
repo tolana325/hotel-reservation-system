@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import api from "../api/axios";
 import Modal from "../components/Modal";
-import Spinner from "../components/Spinner";
+import LoadingSpinner from "../components/Spinner";
 import { isValidName, isValidRate } from "../utils/validation";
 
 /**
@@ -107,45 +107,61 @@ const RoomTypeEditCreate = () => {
    * Shows spinner while loading, and modal if there is an error.
    */
   return (
-    <div>
-      {loading && <Spinner />}
+    <div className="form-card">
+      {loading && <LoadingSpinner />}
       {error && <Modal message={error} reset={() => setError("")} />}
 
-      <h2>{isEditing ? "Edit Room Type" : "Create Room Type"}</h2>
+      <h2 className="text-center mb-4">{isEditing ? "Edit Room Type" : "Create Room Type"}</h2>
 
       {/* noValidate disables browser default validation */}
       <form onSubmit={handleSubmit} noValidate>
-        <label>Name:</label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        {errors.name && <p>{errors.name}</p>}
+         <div className="mb-3 text-start">
+          <label className="form-label fw-semibold">Name</label>
+          <input
+            type="text"
+            className="form-control"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+          {errors.name && <p className="text-danger small">{errors.name}</p>}
+        </div>
 
-        <label>Description:</label>
-        <input
-          type="text"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
+        <div className="mb-3 text-start">
+          <label className="form-label fw-semibold">Description</label>
+          <textarea
+            className="form-control"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows="3"
+          ></textarea>
+        </div>
 
-        <label>Rate:</label>
-        <input
-          type="number"
-          value={rate}
-          onChange={(e) => setRate(e.target.value)}
-        />
-        {errors.rate && <p>{errors.rate}</p>}
+        <div className="mb-3 text-start">
+          <label className="form-label fw-semibold">Rate</label>
+          <input
+            type="number"
+            className="form-control"
+            value={rate}
+            onChange={(e) => setRate(e.target.value)}
+          />
+          {errors.rate && <p className="text-danger small">{errors.rate}</p>}
+        </div>
 
-        <label>Active:</label>
-        <input
-          type="checkbox"
-          checked={active}
-          onChange={(e) => setActive(e.target.checked)}
-        />
+        <div className="mb-3 text-start d-flex align-items-center gap-2">
+          <input
+            type="checkbox"
+            className="form-check-input"
+            checked={active}
+            onChange={(e) => setActive(e.target.checked)}
+          />
+          <label className="form-check-label fw-semibold">Active</label>
+        </div>
 
-        <button type="submit">{isEditing ? "Update" : "Create"}</button>
+        <div className="d-grid">
+          <button type="submit" className="btn btn-primary">
+            {isEditing ? "Update" : "Create"}
+          </button>
+        </div>
       </form>
     </div>
   );
