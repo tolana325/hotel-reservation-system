@@ -70,7 +70,7 @@ const Reservations = () => {
     return reservation.numberOfNights * type.rate;
   };
 
-   return (
+  return (
     <div className="container mt-4">
       {/* Spinner shows while data is loading */}
       {loading && <LoadingSpinner />}

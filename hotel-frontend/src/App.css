@@ -69,7 +69,6 @@ h2 {
   justify-content: space-between;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   text-align: left !important;
-
 }
 
 .card:hover {

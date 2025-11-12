@@ -111,11 +111,13 @@ const RoomTypeEditCreate = () => {
       {loading && <LoadingSpinner />}
       {error && <Modal message={error} reset={() => setError("")} />}
 
-      <h2 className="text-center mb-4">{isEditing ? "Edit Room Type" : "Create Room Type"}</h2>
+      <h2 className="text-center mb-4">
+        {isEditing ? "Edit Room Type" : "Create Room Type"}
+      </h2>
 
       {/* noValidate disables browser default validation */}
       <form onSubmit={handleSubmit} noValidate>
-         <div className="mb-3 text-start">
+        <div className="mb-3 text-start">
           <label className="form-label fw-semibold">Name</label>
           <input
             type="text"

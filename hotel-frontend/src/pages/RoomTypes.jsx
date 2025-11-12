@@ -34,36 +34,35 @@ const RoomTypes = () => {
    * Renders the list of room types with edit buttons.
    * Displays spinner during loading and error modal if needed.
    */
- return (
-  <div className="container mt-4">
-    {loading && <LoadingSpinner />}
-    {error && <Modal message={error} reset={() => setError("")} />}
+  return (
+    <div className="container mt-4">
+      {loading && <LoadingSpinner />}
+      {error && <Modal message={error} reset={() => setError("")} />}
 
-    <h2 className="text-center mb-4">Room Types</h2>
+      <h2 className="text-center mb-4">Room Types</h2>
 
-    <Link to="/room-types/create">
-      <button className="btn btn-primary px-4 mb-4">Create</button>
-    </Link>
+      <Link to="/room-types/create">
+        <button className="btn btn-primary px-4 mb-4">Create</button>
+      </Link>
 
-    <div className="card-grid">
-      {roomTypes.map((room) => (
-        <Card key={room.id}>
-          <p>Room Type: {room.name}</p>
-          <p>Description: {room.description}</p>
-          <p>Rate: ${room.rate}</p>
-          <p>Active Status: {room.active ? "Yes" : "No"}</p>
+      <div className="card-grid">
+        {roomTypes.map((room) => (
+          <Card key={room.id}>
+            <p>Room Type: {room.name}</p>
+            <p>Description: {room.description}</p>
+            <p>Rate: ${room.rate}</p>
+            <p>Active Status: {room.active ? "Yes" : "No"}</p>
 
-          <div className="d-flex justify-content-center mt-3">
-            <Link to={`/room-types/edit/${room.id}`}>
-              <button className="btn btn-primary">Edit</button>
-            </Link>
-          </div>
-        </Card>
-      ))}
+            <div className="d-flex justify-content-center mt-3">
+              <Link to={`/room-types/edit/${room.id}`}>
+                <button className="btn btn-primary">Edit</button>
+              </Link>
+            </div>
+          </Card>
+        ))}
+      </div>
     </div>
-  </div>
-);
-
+  );
 };
 
 export default RoomTypes;

@@ -21,4 +21,3 @@ export const isValidName = (name) => {
 export const isValidRate = (rate) => {
   return Number(rate) > 0;
 };
-

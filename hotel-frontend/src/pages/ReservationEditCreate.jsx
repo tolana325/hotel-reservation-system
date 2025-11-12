@@ -134,7 +134,9 @@ const ReservationEditCreate = () => {
       {/* show modal when there is an error */}
       {error && <Modal message={error} reset={() => setError("")} />}
 
-      <h2 className="text-center mb-4">{isEditing ? "Edit Reservation" : "Create Reservation"}</h2>
+      <h2 className="text-center mb-4">
+        {isEditing ? "Edit Reservation" : "Create Reservation"}
+      </h2>
 
       {/* noValidate disables browser’s default validation */}
       <form onSubmit={handleSubmit} noValidate>
@@ -146,7 +148,9 @@ const ReservationEditCreate = () => {
             value={guestEmail}
             onChange={(e) => setGuestEmail(e.target.value)}
           />
-          {errors.guestEmail && <p className="text-danger small">{errors.guestEmail}</p>}
+          {errors.guestEmail && (
+            <p className="text-danger small">{errors.guestEmail}</p>
+          )}
         </div>
 
         <div className="mb-3 text-start">
@@ -157,7 +161,9 @@ const ReservationEditCreate = () => {
             value={checkInDate}
             onChange={(e) => setCheckInDate(e.target.value)}
           />
-          {errors.checkInDate && <p className="text-danger small">{errors.checkInDate}</p>}
+          {errors.checkInDate && (
+            <p className="text-danger small">{errors.checkInDate}</p>
+          )}
         </div>
 
         <div className="mb-3 text-start">
@@ -168,7 +174,9 @@ const ReservationEditCreate = () => {
             value={numberOfNights}
             onChange={(e) => setNumberOfNights(e.target.value)}
           />
-          {errors.numberOfNights && <p className="text-danger small">{errors.numberOfNights}</p>}
+          {errors.numberOfNights && (
+            <p className="text-danger small">{errors.numberOfNights}</p>
+          )}
         </div>
 
         <div className="mb-3 text-start">
@@ -179,13 +187,17 @@ const ReservationEditCreate = () => {
             onChange={(e) => setRoomTypeId(e.target.value)}
           >
             <option value="">Select a Room Type</option>
-            {roomTypes.filter((t) => t.active).map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
+            {roomTypes
+              .filter((t) => t.active)
+              .map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name}
+                </option>
+              ))}
           </select>
-          {errors.roomTypeId && <p className="text-danger small">{errors.roomTypeId}</p>}
+          {errors.roomTypeId && (
+            <p className="text-danger small">{errors.roomTypeId}</p>
+          )}
         </div>
 
         <div className="d-grid">

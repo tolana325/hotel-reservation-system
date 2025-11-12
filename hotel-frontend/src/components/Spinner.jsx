@@ -7,11 +7,14 @@ import Spinner from "react-bootstrap/Spinner";
 const LoadingSpinner = () => {
   return (
     <div className="d-flex justify-content-center align-items-center vh-100">
-      <Spinner animation="border" style={{
+      <Spinner
+        animation="border"
+        style={{
           width: "3rem",
           height: "3rem",
-          color: "#395a6f"
-        }} />
+          color: "#395a6f",
+        }}
+      />
     </div>
   );
 };
