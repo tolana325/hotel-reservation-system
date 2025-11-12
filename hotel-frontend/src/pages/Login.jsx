@@ -64,7 +64,7 @@ const Login = ({ onLogin }) => {
           <p className="text-danger text-center fw-semibold">{error}</p>
         )}
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3 text-start">
             <label className="form-label fw-semibold">Email:</label>
             <input

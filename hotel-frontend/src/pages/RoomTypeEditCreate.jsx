@@ -119,7 +119,7 @@ const RoomTypeEditCreate = () => {
         {/* noValidate disables browser default validation */}
         <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3 text-start">
-            <label className="form-label fw-semibold">Name</label>
+            <label className="form-label fw-semibold">Room Type Name</label>
             <input
               type="text"
               className="form-control"
