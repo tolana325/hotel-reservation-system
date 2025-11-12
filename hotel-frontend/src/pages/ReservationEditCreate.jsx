@@ -128,84 +128,86 @@ const ReservationEditCreate = () => {
   };
 
   return (
-    <div className="form-card">
-      {/* show spinner while loading */}
-      {loading && <LoadingSpinner />}
-      {/* show modal when there is an error */}
-      {error && <Modal message={error} reset={() => setError("")} />}
+    <div className="form-container">
+      <div className="form-card">
+        {/* show spinner while loading */}
+        {loading && <LoadingSpinner />}
+        {/* show modal when there is an error */}
+        {error && <Modal message={error} reset={() => setError("")} />}
 
-      <h2 className="text-center mb-4">
-        {isEditing ? "Edit Reservation" : "Create Reservation"}
-      </h2>
+        <h2 className="text-center mb-4">
+          {isEditing ? "Edit Reservation" : "Create Reservation"}
+        </h2>
 
-      {/* noValidate disables browser’s default validation */}
-      <form onSubmit={handleSubmit} noValidate>
-        <div className="mb-3 text-start">
-          <label className="form-label fw-semibold">Guest Email</label>
-          <input
-            type="email"
-            className="form-control"
-            value={guestEmail}
-            onChange={(e) => setGuestEmail(e.target.value)}
-          />
-          {errors.guestEmail && (
-            <p className="text-danger small">{errors.guestEmail}</p>
-          )}
-        </div>
+        {/* noValidate disables browser’s default validation */}
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="mb-3 text-start">
+            <label className="form-label fw-semibold">Guest Email</label>
+            <input
+              type="email"
+              className="form-control"
+              value={guestEmail}
+              onChange={(e) => setGuestEmail(e.target.value)}
+            />
+            {errors.guestEmail && (
+              <p className="text-danger small">{errors.guestEmail}</p>
+            )}
+          </div>
 
-        <div className="mb-3 text-start">
-          <label className="form-label fw-semibold">Check-In Date</label>
-          <input
-            type="text"
-            className="form-control"
-            value={checkInDate}
-            onChange={(e) => setCheckInDate(e.target.value)}
-          />
-          {errors.checkInDate && (
-            <p className="text-danger small">{errors.checkInDate}</p>
-          )}
-        </div>
+          <div className="mb-3 text-start">
+            <label className="form-label fw-semibold">Check-In Date</label>
+            <input
+              type="text"
+              className="form-control"
+              value={checkInDate}
+              onChange={(e) => setCheckInDate(e.target.value)}
+            />
+            {errors.checkInDate && (
+              <p className="text-danger small">{errors.checkInDate}</p>
+            )}
+          </div>
 
-        <div className="mb-3 text-start">
-          <label className="form-label fw-semibold">Number of Nights</label>
-          <input
-            type="number"
-            className="form-control"
-            value={numberOfNights}
-            onChange={(e) => setNumberOfNights(e.target.value)}
-          />
-          {errors.numberOfNights && (
-            <p className="text-danger small">{errors.numberOfNights}</p>
-          )}
-        </div>
+          <div className="mb-3 text-start">
+            <label className="form-label fw-semibold">Number of Nights</label>
+            <input
+              type="number"
+              className="form-control"
+              value={numberOfNights}
+              onChange={(e) => setNumberOfNights(e.target.value)}
+            />
+            {errors.numberOfNights && (
+              <p className="text-danger small">{errors.numberOfNights}</p>
+            )}
+          </div>
 
-        <div className="mb-3 text-start">
-          <label className="form-label fw-semibold">Room Type</label>
-          <select
-            className="form-select"
-            value={roomTypeId}
-            onChange={(e) => setRoomTypeId(e.target.value)}
-          >
-            <option value="">Select a Room Type</option>
-            {roomTypes
-              .filter((t) => t.active)
-              .map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name}
-                </option>
-              ))}
-          </select>
-          {errors.roomTypeId && (
-            <p className="text-danger small">{errors.roomTypeId}</p>
-          )}
-        </div>
+          <div className="mb-3 text-start">
+            <label className="form-label fw-semibold">Room Type</label>
+            <select
+              className="form-select"
+              value={roomTypeId}
+              onChange={(e) => setRoomTypeId(e.target.value)}
+            >
+              <option value="">Select a Room Type</option>
+              {roomTypes
+                .filter((t) => t.active)
+                .map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name}
+                  </option>
+                ))}
+            </select>
+            {errors.roomTypeId && (
+              <p className="text-danger small">{errors.roomTypeId}</p>
+            )}
+          </div>
 
-        <div className="d-grid">
-          <button type="submit" className="btn btn-primary">
-            {isEditing ? "Update" : "Create"}
-          </button>
-        </div>
-      </form>
+          <div className="d-grid">
+            <button type="submit" className="btn btn-primary">
+              {isEditing ? "Update" : "Create"}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

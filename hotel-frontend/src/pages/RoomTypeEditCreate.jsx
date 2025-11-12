@@ -107,64 +107,66 @@ const RoomTypeEditCreate = () => {
    * Shows spinner while loading, and modal if there is an error.
    */
   return (
-    <div className="form-card">
-      {loading && <LoadingSpinner />}
-      {error && <Modal message={error} reset={() => setError("")} />}
+    <div className="form-container">
+      <div className="form-card">
+        {loading && <LoadingSpinner />}
+        {error && <Modal message={error} reset={() => setError("")} />}
 
-      <h2 className="text-center mb-4">
-        {isEditing ? "Edit Room Type" : "Create Room Type"}
-      </h2>
+        <h2 className="text-center mb-4">
+          {isEditing ? "Edit Room Type" : "Create Room Type"}
+        </h2>
 
-      {/* noValidate disables browser default validation */}
-      <form onSubmit={handleSubmit} noValidate>
-        <div className="mb-3 text-start">
-          <label className="form-label fw-semibold">Name</label>
-          <input
-            type="text"
-            className="form-control"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-          {errors.name && <p className="text-danger small">{errors.name}</p>}
-        </div>
+        {/* noValidate disables browser default validation */}
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="mb-3 text-start">
+            <label className="form-label fw-semibold">Name</label>
+            <input
+              type="text"
+              className="form-control"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            {errors.name && <p className="text-danger small">{errors.name}</p>}
+          </div>
 
-        <div className="mb-3 text-start">
-          <label className="form-label fw-semibold">Description</label>
-          <textarea
-            className="form-control"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            rows="3"
-          ></textarea>
-        </div>
+          <div className="mb-3 text-start">
+            <label className="form-label fw-semibold">Description</label>
+            <textarea
+              className="form-control"
+              rows="2"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            ></textarea>
+          </div>
 
-        <div className="mb-3 text-start">
-          <label className="form-label fw-semibold">Rate</label>
-          <input
-            type="number"
-            className="form-control"
-            value={rate}
-            onChange={(e) => setRate(e.target.value)}
-          />
-          {errors.rate && <p className="text-danger small">{errors.rate}</p>}
-        </div>
+          <div className="mb-3 text-start">
+            <label className="form-label fw-semibold">Rate</label>
+            <input
+              type="number"
+              className="form-control"
+              value={rate}
+              onChange={(e) => setRate(e.target.value)}
+            />
+            {errors.rate && <p className="text-danger small">{errors.rate}</p>}
+          </div>
 
-        <div className="mb-3 text-start d-flex align-items-center gap-2">
-          <input
-            type="checkbox"
-            className="form-check-input"
-            checked={active}
-            onChange={(e) => setActive(e.target.checked)}
-          />
-          <label className="form-check-label fw-semibold">Active</label>
-        </div>
+          <div className="mb-3 text-start d-flex align-items-center gap-2">
+            <input
+              type="checkbox"
+              className="form-check-input"
+              checked={active}
+              onChange={(e) => setActive(e.target.checked)}
+            />
+            <label className="form-check-label fw-semibold">Active</label>
+          </div>
 
-        <div className="d-grid">
-          <button type="submit" className="btn btn-primary">
-            {isEditing ? "Update" : "Create"}
-          </button>
-        </div>
-      </form>
+          <div className="d-grid">
+            <button type="submit" className="btn btn-primary">
+              {isEditing ? "Update" : "Create"}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

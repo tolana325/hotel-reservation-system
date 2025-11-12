@@ -1,15 +1,13 @@
-/* Layout */
+/* Base */
+body,
 #root {
   margin: 0;
   padding: 0;
   width: 100%;
-  text-align: center;
-}
-
-body {
-  padding-top: 90px;
-  background-color: #fff;
   font-family: "Segoe UI", sans-serif;
+  background-color: #fff;
+  text-align: center;
+  padding-top: 60px; 
 }
 
 /* Navbar */
@@ -19,21 +17,22 @@ body {
   left: 0;
   width: 100%;
   border-bottom: 3px solid #6a1e55 !important;
-  box-shadow: 0 6px 12px rgba(106, 30, 85, 0.25) !important;
-  background-color: #fff !important;
+  box-shadow: 0 6px 12px rgba(106, 30, 85, 0.25);
+  background: #fff !important;
+  z-index: 10;
 }
 
-.navbar-brand {
+.navbar-brand,
+.nav-link.active {
   color: #6a1e55 !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.5px;
+  font-weight: 700;
 }
 
 .nav-link {
   font-weight: 600;
   color: #44667c !important;
-  text-decoration: none !important;
-  transition: 0.2s ease;
+  text-decoration: none;
+  transition: 0.2s;
 }
 
 .nav-link:hover {
@@ -41,23 +40,26 @@ body {
   transform: translateY(-1px);
 }
 
-.nav-link.active {
-  color: #6a1e55 !important;
-  font-weight: 700;
-  padding-bottom: 4px;
-}
-
 /* Headings */
 h1,
 h2 {
   color: #6a1e55;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-top: 12px !important;
+  margin-bottom: 16px;
+}
+
+/* Section Layouts (Reservations, RoomTypes) */
+.section-container {
+  margin-top: 24px;
+  margin-bottom: 36px; 
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 /* Cards */
 .card {
-  background-color: #fff;
+  background: #fff;
   border: 2px solid #6a1e55 !important;
   border-radius: 10px;
   box-shadow: 0 6px 12px rgba(106, 30, 85, 0.25) !important;
@@ -67,8 +69,8 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  text-align: left !important;
+  text-align: left;
+  transition: 0.2s;
 }
 
 .card:hover {
@@ -81,11 +83,10 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 32px;
-  justify-items: center;
-  align-items: stretch;
   margin: 0 auto;
   max-width: 1300px;
-  padding: 40px 20px;
+  padding-top: 0;
+  padding-bottom: 40px;
 }
 
 /* Buttons */
@@ -96,12 +97,14 @@ h2 {
   border-radius: 6px;
 }
 
-.btn-primary {
+.btn-primary,
+.form-check-input:checked {
   background-color: #44667c !important;
   border-color: #44667c !important;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-danger:hover {
   background-color: #5c1746 !important;
   border-color: #5c1746 !important;
 }
@@ -111,44 +114,32 @@ h2 {
   border-color: #395a6f !important;
 }
 
-.btn-danger:hover {
-  background-color: #5c1746 !important;
-  border-color: #5c1746 !important;
-}
-
-/* Login */
-.login-container {
+/* Forms (Login, Create, Edit) */
+.form-container {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  height: 100%;
-  padding-top: 6rem;
+  padding-top: 40px; 
+  padding-bottom: 40px; 
 }
 
-.text-danger {
-  color: #6a1e55 !important;
-}
-
-.form-control:focus {
-  border-color: #44667c !important;
-  box-shadow: 0 0 0 0.2rem rgba(68, 102, 124, 0.25) !important;
-}
-
-/* Forms */
 .form-card {
   max-width: 450px;
-  margin: 4rem auto;
+  width: 100%;
+  margin: 0 auto;
   padding: 2rem;
-  background-color: #fff;
+  background: #fff;
   border: 2px solid #6a1e55;
   border-radius: 10px;
   box-shadow: 0 6px 12px rgba(106, 30, 85, 0.25);
+  text-align: left;
 }
 
 .form-card label {
   font-weight: 600;
   color: #44667c;
   margin-bottom: 0.3rem;
+  display: block;
 }
 
 .form-card input,
@@ -157,15 +148,18 @@ h2 {
   margin-bottom: 1rem;
 }
 
-.form-card button[type="submit"] {
+.form-card button {
   width: 100%;
   font-weight: 600;
   padding: 0.6rem;
 }
 
-/* Checkbox */
-.form-check-input:checked {
-  background-color: #44667c !important;
+/* Text & Focus */
+.text-danger {
+  color: #6a1e55 !important;
+}
+
+.form-control:focus {
   border-color: #44667c !important;
-  box-shadow: 0 0 0 0.2rem rgba(68, 102, 124, 0.25) !important;
+  box-shadow: 0 0 0 0.2rem rgba(68, 102, 124, 0.25);
 }

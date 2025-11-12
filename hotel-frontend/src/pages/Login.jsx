@@ -56,8 +56,8 @@ const Login = ({ onLogin }) => {
    * Shows an error message if login fails.
    */
   return (
-    <div className="login-container">
-      <div className="card p-4 shadow-sm" style={{ width: "350px" }}>
+    <div className="form-container">
+      <div className="form-card" style={{ width: "350px" }}>
         <h2 className="text-center mb-4 text-danger fw-bold">Login</h2>
 
         {error && (
