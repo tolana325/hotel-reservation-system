@@ -126,23 +126,37 @@ To test the application, use one of the predefined accounts:
 
 ## Linting
 
-This project uses **ESLint** with the **Airbnb Style Guide** to ensure code quality.
+This project uses `ESLint` with the recommended configuration based on the official ESLint documentation
+.
 
-- Install ESLint and dependencies:
+I installed and configured `ESLint` to check code style and quality for the whole project.
 
-npm install eslint eslint-config-airbnb eslint-plugin-import eslint-plugin-react eslint-plugin-react-hooks --save-dev
+To avoid version conflicts with plugins, I used the `--legacy-peer-deps` flag and installed slightly older, stable versions.
+This helped to make ESLint work correctly with React and the Airbnb rules.
 
-- Initialize ESLint:
+### Installation
+npm install --save-dev eslint@8.57.0 eslint-config-airbnb@19.0.4 eslint-plugin-import@2.29.1 eslint-plugin-react@7.34.1 eslint-plugin-react-hooks@4.6.2 --legacy-peer-deps
 
-npx eslint --init
 
-### To Run Linting:
+The `.eslintrc.cjs` file was created, using the structure from the official docs and added:
 
+"extends": "eslint:recommended"
+
+"env": { "browser": true, "es2021": true }
+
+"parserOptions": { "ecmaVersion": 2021, "sourceType": "module" }
+
+### To Run Linting
 npm run lint
 
-All files must pass linting with zero errors (except line endings).
 
-JSDoc comments describe each function or component
+To fix small style problems (quotes, semicolons, etc.) use:
+
+npm run lint -- --fix
+
+
+All files must pass linting with zero errors.
+Each function and component includes a JSDoc comment for better understanding.
 
 ## Testing 
 
